@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мій ПК — збірки для Марка</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="На головну">Мій ПК</a>
+      <nav class="main-nav" id="mainNav" aria-label="Головна навігація">
+        <a class="active" href="#top">Головна</a>
+        <a href="#catalog">Збірки</a>
+        <a href="#how">Як обрати</a>
+      </nav>
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span><span></span><span></span>
+        <span class="sr-only">Меню</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Підбір комп’ютера для Марка</p>
+          <h1 id="heroTitle">Знайдемо твою<br />ідеальну збірку</h1>
+          <p class="hero-description">
+            Навчайся, грай і твори на ПК до <strong>20 000 грн</strong>. Обери
+            свій формат — ми підберемо комплектуючі.
+          </p>
+          <a class="primary-button" href="#catalog">Обрати бюджет</a>
+        </div>
+        <div
+          class="hero-visual"
+          role="img"
+          aria-label="Настільний комп'ютер іржавого кольору"
+        >
+          <div class="glow"></div>
+          <div class="pc-tower">
+            <div class="pc-fans"><span></span><span></span><span></span></div>
+            <div class="pc-light"></div>
+          </div>
+          <div class="pc-monitor">
+            <div class="screen"><span>Мій ПК</span></div>
+            <div class="monitor-neck"></div>
+            <div class="monitor-base"></div>
+          </div>
+          <div class="desk"></div>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Каталог збірок</p>
+            <h2 id="catalogTitle">Підбери ПК за бюджетом</h2>
+          </div>
+          <div class="filters" aria-label="Фільтр за бюджетом">
+            <button class="filter active" type="button" data-budget="all">
+              Усі збірки
+            </button>
+            <button class="filter" type="button" data-budget="20000">
+              До 20 000 грн
+            </button>
+          </div>
+        </div>
+
+        <div class="cards" id="cards">
+          <article class="build-card" data-price="18000">
+            <div class="card-visual blue">
+              <span class="card-badge">До 20 000 грн</span>
+              <div class="mini-pc">
+                <div class="mini-fan"></div>
+                <div class="mini-side"></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-kicker">Навчання та код</p>
+              <h3>Навчання та код</h3>
+              <p class="card-description">
+                Надійна база для уроків, кодингу та багатозадачності.
+              </p>
+              <div class="card-footer">
+                <strong>18 000 грн</strong>
+                <button
+                  class="outline-button view-build"
+                  type="button"
+                  data-build="learning"
+                >
+                  Переглянути збірку
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="build-card" data-price="28000">
+            <div class="card-visual orange">
+              <span class="card-badge muted">Вище бюджету</span>
+              <div class="mini-pc">
+                <div class="mini-fan"></div>
+                <div class="mini-side"></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-kicker">Ігри та графіка</p>
+              <h3>Ігри та графіка</h3>
+              <p class="card-description">
+                Потужна відеокарта для сучасних ігор і творчих проєктів.
+              </p>
+              <div class="card-footer">
+                <strong>28 000 грн</strong>
+                <button
+                  class="outline-button view-build"
+                  type="button"
+                  data-build="gaming"
+                >
+                  Переглянути збірку
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <p class="eyebrow">Як обрати</p>
+        <h2>Два простих кроки</h2>
+        <ol>
+          <li><span>1</span> Встанови бюджет</li>
+          <li><span>2</span> Обери збірку під задачі</li>
+        </ol>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          class="modal-close"
+          id="modalClose"
+          type="button"
+          aria-label="Закрити"
+        >
+          ×
+        </button>
+        <p class="eyebrow">Картка збірки</p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <ul class="details" id="modalDetails"></ul>
+        <button
+          class="primary-button copy-button"
+          id="copyButton"
+          type="button"
+        >
+          Скопіювати список
+        </button>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
